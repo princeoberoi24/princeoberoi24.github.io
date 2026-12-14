@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prince Oberoi – iOS Developer</title>
+<meta name="claude:search" content="A personal portfolio page for an iOS developer, styled like an app showcase with phone mockups, project cards, skills and contact links. Visitors scroll through shipped App Store apps and open source work. Similar to a developer portfolio or app studio landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, clean, product-grade. IDEA: an App Store shelf of shipped apps.
+   PICTURE: three phone frames showing each app's look. COLOUR: deep ink, app colours as accents.
+   TYPE: Instrument Sans. LAYOUT: hero with phones, then app cards, skills, contact. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#0c0f16);--card:light-dark(#ffffff,#151a24);--ink:light-dark(#11141b,#eef1f7);--mute:light-dark(#5a6272,#9aa3b5);--line:light-dark(#e3e6ee,#252c3a);--blue:#2f6bff;--gold:#e9b730;--red:#e0483f;--green:#2fa36b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:8px}
+.sub{color:var(--mute);margin:0 0 28px;max-width:62ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{font-weight:700;text-decoration:none}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.nav a{text-decoration:none;color:var(--mute)}.nav a:hover{color:var(--ink)}
+@media(max-width:600px){.nav{gap:12px;font-size:14px}.nav .hide{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">Prince Oberoi</a>
+  <nav class="nav"><a href="#apps">Apps</a><a class="hide" href="#open-source">Open source</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<style>
+.hero{padding:clamp(40px,6vw,84px) 0 clamp(32px,5vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--card)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.hero h1{font-size:clamp(36px,5vw,56px);margin:18px 0 16px;letter-spacing:-.02em}
+.hero h1 span{color:var(--blue)}
+.lead{font-size:18px;color:var(--mute);max-width:52ch;margin:0 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--card)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px}
+.facts b{display:block;font-size:26px}.facts span{color:var(--mute);font-size:14px}
+.phones{position:relative;height:440px}
+.ph{position:absolute;width:190px;height:390px;border-radius:34px;background:#0b0d12;padding:9px;box-shadow:0 30px 60px -20px rgba(10,20,50,.45)}
+.ph .sc{height:100%;border-radius:26px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:34px 14px 14px;gap:10px}
+.ph .sc::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:62px;height:18px;border-radius:12px;background:#0b0d12}
+.p1{left:0;top:40px;transform:rotate(-6deg)}.p2{left:30%;top:0;z-index:2}.p3{right:0;top:50px;transform:rotate(6deg)}
+.s1{background:linear-gradient(160deg,#e8efff,#c9d8ff)}.s2{background:linear-gradient(160deg,#fff6dc,#f6e2a6)}.s3{background:linear-gradient(160deg,#2a1214,#55211f)}
+.bar{height:10px;border-radius:6px;background:rgba(0,0,0,.12)}.s3 .bar{background:rgba(255,255,255,.18)}
+.frame{flex:1;border-radius:16px;border:2px dashed rgba(47,107,255,.55);display:grid;place-items:center}
+.face{width:70px;height:88px;border-radius:50% 50% 44% 44%;background:#9db6ff}
+.bub{border-radius:12px;padding:8px;font-size:10px;line-height:1.3;max-width:80%}
+.bub.in{background:rgba(255,255,255,.8);color:#333}.bub.out{background:var(--blue);color:#fff;align-self:flex-end}
+.orb{flex:1;display:grid;place-items:center}
+.orb i{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffb4a8,#e0483f 55%,#5a1410);box-shadow:0 0 60px 10px rgba(224,72,63,.5);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.pill{height:34px;border-radius:10px;background:var(--gold)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.phones{height:400px;max-width:460px;width:100%;margin:0 auto}}
+@media(max-width:600px){.phones{height:300px}.ph{width:140px;height:290px;border-radius:26px}.ph .sc{border-radius:20px;padding:28px 10px 10px}.p2{left:calc(50% - 70px)}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="tag"><i class="dot"></i>Open to new iOS roles · Delhi, India · Remote</span>
+    <h1>iOS Developer building <span>polished, native apps</span> in Swift and SwiftUI.</h1>
+    <p class="lead">5+ years of native iOS development. I own apps end-to-end, from architecture and UI to APIs, payments, testing and App Store release.</p>
+    <div class="btns">
+      <a class="btn pri" href="#apps">See my apps</a>
+      <a class="btn" href="https://www.linkedin.com/in/prince-oberoi-80a747285/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/princeoberoi24" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="facts"><div><b>5+ yrs</b><span>iOS development</span></div><div><b>3</b><span>Apps on the App Store</span></div><div><b>Swift 6</b><span>SwiftUI · UIKit</span></div></div>
+  </div>
+  <div class="phones" aria-hidden="true">
+    <div class="ph p1"><div class="sc s1"><div class="bar" style="width:60%"></div><div class="frame"><div class="face"></div></div><div class="pill" style="background:var(--blue)"></div></div></div>
+    <div class="ph p2"><div class="sc s2"><div class="bar" style="width:50%"></div><div class="bub in">Welcome to #introductions!</div><div class="bub out">Thanks! Building a SwiftUI app.</div><div class="bub in">Nice, share a link?</div><div style="flex:1"></div><div class="pill"></div></div></div>
+    <div class="ph p3"><div class="sc s3"><div class="bar" style="width:45%"></div><div class="orb"><i></i></div><div class="pill" style="background:var(--red)"></div></div></div>
+  </div>
+</div></section>
+
+<style>
+.band{padding:clamp(40px,5vw,72px) 0;border-top:1px solid var(--line)}
+.apps{display:grid;gap:20px}
+.app{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px)}
+.icon{width:76px;height:76px;border-radius:18px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:26px}
+.app h3{font-size:24px;margin-bottom:4px}
+.kind{color:var(--mute);font-size:15px;margin:0 0 12px}
+.app ul{margin:0 0 14px;padding-left:18px}.app li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+img.icon{object-fit:cover;border:1px solid var(--line);background:#fff}
+.link{font-weight:600;text-decoration:none;color:var(--blue)}
+.shots{grid-column:1/-1;overflow-x:auto;border-radius:16px;background:light-dark(#eef1f7,#0f131b);padding:12px}
+.shots img{display:block;width:100%;min-width:640px;height:auto;border-radius:10px}
+@media(max-width:600px){.app{grid-template-columns:1fr}.icon{width:60px;height:60px;font-size:22px}}
+</style>
+<section class="band" id="apps"><div class="wrap">
+  <h2>Apps on the App Store</h2>
+  <p class="sub">Three consumer apps I designed, built and shipped end-to-end.</p>
+  <div class="apps" id="appList"></div>
+</div></section>
+
+<section class="band" id="open-source"><div class="wrap">
+  <h2>Open source &amp; side projects</h2>
+  <p class="sub">Work beyond the App Store, built to explore new frameworks and patterns.</p>
+  <div class="apps" id="sideList"></div>
+</div></section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.sk h3{font-size:17px;margin-bottom:10px}
+.sk p{margin:0;color:var(--mute);font-size:15px}
+</style>
+<section class="band" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="sub">What I use day to day to build reliable, well-tested iOS apps.</p>
+  <div class="skills" id="skillList"></div>
+</div></section>
+
+<style>
+.contact{background:var(--ink);color:var(--bg);border-radius:26px;padding:clamp(28px,5vw,52px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.contact h2{color:inherit}.contact p{margin:0;opacity:.8}
+.cl{display:grid;gap:8px;font-weight:600}
+.cl a{text-decoration:none}
+@media(max-width:700px){.contact{grid-template-columns:1fr}}
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px;text-align:center}
+</style>
+<section class="band" id="contact"><div class="wrap">
+  <div class="contact">
+    <div><h2>Let's build something.</h2><p>Open to iOS roles, remote or in Delhi NCR.</p></div>
+    <div class="cl">
+      <a href="mailto:princeoberoi24@gmail.com">princeoberoi24@gmail.com</a>
+      <span>+91 98117 47117</span>
+      <a href="https://www.linkedin.com/in/prince-oberoi-80a747285/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/princeoberoi24" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</div></section>
+<footer>© Prince Oberoi · iOS Developer</footer>
+
+<script>
+{
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const apps=[
+ {n:"VisaSnap",s:"visasnap",ic:"img/visasnap-icon.png",k:"Passport & visa photo app",c:"#2f6bff",i:"VS",u:"https://apps.apple.com/in/app/visasnap-passport-photo/id6830741752",l:"View on App Store",
+  p:["Custom AVFoundation camera with on-device Vision face detection and person segmentation for white backgrounds","Country-specific photo sizes at 300 DPI and printable 4x6 and A4 sheets","Six modular Swift packages, each with its own test target, and unit and UI tests with XCTest and XCUITest","StoreKit 2 subscriptions, Keychain storage, Siri Shortcuts and an automated release script"],
+  t:["SwiftUI","Swift 6","Vision","AVFoundation","Core Image","StoreKit 2","SPM","XCTest"]},
+ {n:"Tango Circle",s:"tango-circle",ic:"img/tango-circle-icon.png",k:"Social networking & chat app",c:"#e9b730",i:"TC",u:"https://apps.apple.com/in/app/tango-circle/id6756055220",l:"View on App Store",
+  p:["Real-time channels and private chat over WebSockets (Socket.IO), cutting API overhead by 40% versus polling","MVVM with Combine, JWT and Firebase authentication, and Keychain token storage","StoreKit 2 premium subscriptions with a paywall","Python/Flask backend with PostgreSQL on AWS"],
+  t:["SwiftUI","Combine","Socket.IO","Firebase","StoreKit 2","Flask","PostgreSQL"]},
+ {n:"AuraTouch",s:"auratouch",ic:"img/auratouch-icon.png",k:"On-device image & wellness app",c:"#e0483f",i:"AT",u:"https://apps.apple.com/in/app/auratouch/id6759739904",l:"View on App Store",
+  p:["Custom 60 FPS particle rendering engine with SwiftUI Canvas and TimelineView","Privacy-first background removal with Vision and Core Image, entirely on device","StoreKit 2 purchases, haptics and audio, and Hindi and English localization"],
+  t:["SwiftUI","Canvas","Vision","Core Image","StoreKit 2","AVFoundation"]}
+];
+const side=[
+ {n:"BreatheLocal",s:"breathelocal",ic:"img/breathelocal-icon.png",k:"On-device storage cleaner · Open source",c:"#2fa36b",i:"BL",u:"https://github.com/princeoberoi24/BreatheLocal",l:"View on GitHub",
+  p:["Finds duplicate contacts, similar photos, screenshots and large videos entirely on device","Library scans run inside Swift actors with Sendable models for safe concurrency"],
+  t:["SwiftUI","PhotoKit","Contacts","Swift actors"]},
+ {n:"PrinceSpecials",s:"prince-specials",ic:"img/prince-specials-icon.png",k:"Multi-module e-commerce app · In development",c:"#7a4cff",i:"PS",u:"",l:"",
+  p:["Modular Swift packages with MVVM, SwiftData persistence and Alamofire networking","MapKit and Core Location with geofencing and annotation clustering, plus UIKit components bridged into SwiftUI","Designed in Figma and built with AI-assisted tools (Cursor, Claude Code)"],
+  t:["SwiftUI","SwiftData","Alamofire","MapKit","Core Location","UIKit","Figma"]}
+];
+const card=a=>`<article class="app">${a.ic?`<img class="icon" src="${esc(a.ic)}" alt="${esc(a.n)} app icon">`:`<div class="icon" style="background:${esc(a.c)}">${esc(a.i)}</div>`}<div><h3>${esc(a.n)}</h3><p class="kind">${esc(a.k)}</p><ul>${a.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="chips">${a.t.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>${a.u?`<a class="link" href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.l)} ↗</a>`:''}</div>${a.s?`<div class="shots"><img src="img/${esc(a.s)}.webp" alt="${esc(a.n)} app screens" loading="lazy"></div>`:''}</article>`;
+document.getElementById('appList').innerHTML=apps.map(card).join('');
+document.getElementById('sideList').innerHTML=side.map(card).join('');
+const skills=[
+ ["Languages & UI","Swift 6, Objective-C, SwiftUI, UIKit, Auto Layout, animations"],
+ ["Architecture","MVVM, Clean Architecture, protocol-oriented programming, dependency injection, Swift Package Manager"],
+ ["Concurrency","async/await, actors, task groups, Combine, Grand Central Dispatch"],
+ ["Networking & data","REST APIs, URLSession, Alamofire, WebSockets, Core Data, SwiftData, Keychain, caching"],
+ ["Apple frameworks","Vision, AVFoundation, Core Image, Core Location, MapKit, APNs, BackgroundTasks, App Intents, StoreKit 2"],
+ ["Testing & release","XCTest, XCUITest, Instruments, TestFlight, phased App Store releases, Git and GitHub"]
+];
+document.getElementById('skillList').innerHTML=skills.map(s=>`<div class="sk"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
